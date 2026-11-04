@@ -1,0 +1,17 @@
+CampusFlow : écran de lancement identique à la maquette
+
+INSTALLATION (3 minutes)
+ 1. Ferme Android Studio.
+ 2. Décompresse ce ZIP.
+ 3. Copie le dossier "res" du ZIP dans : ton-projet\app\src\main\
+    Windows demande de fusionner : réponds OUI, puis "Remplacer les fichiers".
+ 4. Rouvre Android Studio : Build > Clean Project, puis Build > Rebuild Project.
+ 5. Désinstalle l'app de l'émulateur, puis clique sur Run.
+
+OPTIONNEL (barre d'état transparente, comme sur la maquette)
+ Ouvre app\src\main\java\com\example\campusflow\SplashActivity.java dans Android Studio,
+ sélectionne tout (Ctrl+A), colle le contenu de java\OPTIONNEL_SplashActivity.java, enregistre.
+ Sans cette étape, une fine bande bleue foncée reste en haut de l'écran : tout le reste est identique.
+
+PHOTO : la photo du campus vient de ta maquette (basse résolution). Pour une meilleure netteté,
+remplace res\drawable-nodpi\campus_photo.png par une vraie photo de l'ISGS (fondu en haut et en bas conseillé).

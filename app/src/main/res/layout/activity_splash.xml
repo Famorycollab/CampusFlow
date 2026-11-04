@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/splashRoot" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_splash_sky">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_horizontal" android:orientation="vertical">
+        <ImageView android:layout_width="132dp" android:layout_height="144dp" android:layout_marginTop="72dp" android:contentDescription="Logo CampusFlow" android:src="@drawable/ic_logo_campusflow"/>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:letterSpacing="-0.02" android:text="Campus" android:textColor="#1F5FD9" android:textSize="44sp" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:letterSpacing="-0.02" android:text="Flow" android:textColor="#11307F" android:textSize="44sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:fontFamily="sans-serif-medium" android:text="Moins d’attente, plus de temps pour toi !" android:textColor="#1E3F94" android:textSize="14sp"/>
+        <ImageView android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="12dp" android:layout_marginBottom="104dp" android:layout_weight="1" android:contentDescription="Campus de l’ISGS" android:scaleType="fitEnd" android:src="@drawable/campus_photo"/>
+    </LinearLayout>
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnStart" android:layout_width="match_parent" android:layout_height="64dp" android:layout_gravity="bottom" android:layout_marginStart="40dp" android:layout_marginEnd="40dp" android:layout_marginBottom="48dp" android:fontFamily="sans-serif-medium" android:text="Commencer" android:textAllCaps="false" android:textSize="17sp" android:textStyle="bold" app:backgroundTint="#0B5BE6" app:cornerRadius="32dp" app:elevation="6dp" app:icon="@drawable/ic_chevron_right" app:iconGravity="end" app:iconPadding="0dp" app:iconSize="24dp" app:iconTint="#FFFFFF"/>
+</FrameLayout>

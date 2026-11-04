@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="CampusFlow" />
+
+    <style name="Shape.CampusFlow.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">14dp</item>
+    </style>
+    <style name="Shape.CampusFlow.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <style name="Widget.CampusFlow.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">24dp</item>
+        <item name="backgroundTint">@color/blue_primary</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="Widget.CampusFlow.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="backgroundTint">@color/blue_soft</item>
+        <item name="android:textColor">@color/blue_primary</item>
+        <item name="iconTint">@color/blue_primary</item>
+        <item name="cornerRadius">24dp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="Widget.CampusFlow.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/blue_primary</item>
+        <item name="android:textColor">@color/blue_primary</item>
+        <item name="iconTint">@color/blue_primary</item>
+        <item name="cornerRadius">24dp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="Widget.CampusFlow.Button.Danger" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">24dp</item>
+        <item name="strokeColor">@color/red_alert</item>
+        <item name="iconTint">@color/red_alert</item>
+        <item name="android:textColor">@color/red_alert</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="Widget.CampusFlow.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/blue_primary</item>
+        <item name="iconTint">@color/blue_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="Widget.CampusFlow.Button.Success" parent="Widget.CampusFlow.Button">
+        <item name="backgroundTint">@color/green_ok</item>
+    </style>
+
+    <style name="Widget.CampusFlow.Input" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/white</item>
+        <item name="boxCornerRadiusTopStart">18dp</item>
+        <item name="boxCornerRadiusTopEnd">18dp</item>
+        <item name="boxCornerRadiusBottomStart">18dp</item>
+        <item name="boxCornerRadiusBottomEnd">18dp</item>
+        <item name="boxStrokeColor">@color/cf_box_stroke</item>
+        <item name="hintTextColor">@color/blue_primary</item>
+        <item name="startIconTint">@color/text_muted</item>
+    </style>
+
+    <style name="Widget.CampusFlow.TextInput" parent="Widget.CampusFlow.Input" />
+
+    <style name="Widget.CampusFlow.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxBackgroundColor">@color/white</item>
+        <item name="boxCornerRadiusTopStart">18dp</item>
+        <item name="boxCornerRadiusTopEnd">18dp</item>
+        <item name="boxCornerRadiusBottomStart">18dp</item>
+        <item name="boxCornerRadiusBottomEnd">18dp</item>
+        <item name="boxStrokeColor">@color/cf_box_stroke</item>
+        <item name="hintTextColor">@color/blue_primary</item>
+        <item name="startIconTint">@color/text_muted</item>
+    </style>
+
+    <style name="Widget.CampusFlow.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="strokeColor">@color/stroke_soft</item>
+        <item name="cardBackgroundColor">@color/white</item>
+        <item name="cardCornerRadius">20dp</item>
+    </style>
+
+    <style name="CampusFlow.Title" parent="android:Widget">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_dark</item>
+    </style>
+
+    <style name="CampusFlow.Subtitle" parent="android:Widget">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+    </style>
+
+    <style name="CampusFlow.Section" parent="android:Widget">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+</resources>

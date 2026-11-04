@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="blue_primary">#0B5BE6</color>
+    <color name="blue_dark">#0747B8</color>
+    <color name="blue_soft">#EFF6FF</color>
+    <color name="blue_gradient_start">#0B5BE6</color>
+    <color name="blue_gradient_end">#042E82</color>
+    <color name="text_dark">#0F172A</color>
+    <color name="text_muted">#64748B</color>
+    <color name="red_alert">#EF4444</color>
+    <color name="green_ok">#10B981</color>
+    <color name="orange_warn">#F59E0B</color>
+    <color name="surface_bg">#F8FAFC</color>
+    <color name="stroke_soft">#E2E8F0</color>
+    <color name="bg_light">#F8FAFC</color>
+    <color name="card_stroke">#E2E8F0</color>
+    <color name="green_soft">#DCFCE7</color>
+    <color name="orange_soft">#FEF3C7</color>
+    <color name="red_soft">#FEE2E2</color>
+    <color name="grey_soft">#F1F5F9</color>
+</resources>

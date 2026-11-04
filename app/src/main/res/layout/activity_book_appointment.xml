@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_bg"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- Top Header Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="12dp">
+
+        <TextView
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:text="←"
+            android:textColor="@color/text_dark"
+            android:textSize="22sp" />
+
+        <TextView
+            style="@style/CampusFlow.Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="Rendez-vous"
+            android:textColor="@color/text_dark"
+            android:textSize="20sp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:padding="16dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Month Picker & Calendar Grid Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:strokeColor="@color/stroke_soft"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <!-- Month Title Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/txtMonth"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Avril 2025"
+                            android:textColor="@color/text_dark"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="›"
+                            android:textColor="@color/text_muted"
+                            android:textSize="22sp" />
+                    </LinearLayout>
+
+                    <!-- Days of Week Header -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:orientation="horizontal">
+
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Lun" android:textColor="@color/text_muted" android:textSize="12sp" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Mar" android:textColor="@color/text_muted" android:textSize="12sp" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Mer" android:textColor="@color/text_muted" android:textSize="12sp" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Jeu" android:textColor="@color/text_muted" android:textSize="12sp" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Ven" android:textColor="@color/text_muted" android:textSize="12sp" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Sam" android:textColor="@color/text_muted" android:textSize="12sp" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Dim" android:textColor="@color/text_muted" android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <!-- Calendar Days Grid -->
+                    <GridLayout
+                        android:id="@+id/gridCalendar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:columnCount="7">
+
+                        <!-- Days Row 1 -->
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="1" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="2" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="3" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="4" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="5" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="6" android:textColor="@color/text_muted" />
+
+                        <!-- Days Row 2 -->
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="7" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="8" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="9" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="10" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="11" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="12" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="13" android:textColor="@color/text_muted" />
+
+                        <!-- Days Row 3 with Selected Day 16 -->
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="14" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="15" android:textColor="@color/text_dark" />
+                        <TextView
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:layout_gravity="center"
+                            android:layout_columnWeight="1"
+                            android:background="@drawable/bg_circle"
+                            android:backgroundTint="@color/blue_primary"
+                            android:gravity="center"
+                            android:text="16"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="17" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="18" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="19" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="20" android:textColor="@color/text_muted" />
+
+                        <!-- Days Row 4 -->
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="21" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="22" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="23" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="24" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="25" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="26" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="27" android:textColor="@color/text_muted" />
+
+                        <!-- Days Row 5 -->
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="28" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="29" android:textColor="@color/text_dark" />
+                        <TextView android:layout_width="0dp" android:layout_height="36dp" android:layout_columnWeight="1" android:gravity="center" android:text="30" android:textColor="@color/text_dark" />
+                    </GridLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Time Slots Section Title -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="12dp"
+                android:text="Créneaux disponibles"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <!-- Time Slots Pill Grid -->
+            <GridLayout
+                android:id="@+id/gridSlots"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="4">
+
+                <!-- Slot 1: 08:00 -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.CampusFlow.Card"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_margin="4dp"
+                    android:layout_columnWeight="1"
+                    app:cardCornerRadius="24dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="08:00" android:textColor="@color/text_dark" android:textSize="13sp" android:textStyle="bold" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Slot 2: 08:30 -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.CampusFlow.Card"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_margin="4dp"
+                    android:layout_columnWeight="1"
+                    app:cardCornerRadius="24dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="08:30" android:textColor="@color/text_dark" android:textSize="13sp" android:textStyle="bold" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Slot 3: 09:00 (SELECTED SOLID BLUE PILL) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_margin="4dp"
+                    android:layout_columnWeight="1"
+                    app:cardBackgroundColor="@color/blue_primary"
+                    app:cardCornerRadius="24dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="09:00" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Slot 4: 09:30 -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.CampusFlow.Card"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_margin="4dp"
+                    android:layout_columnWeight="1"
+                    app:cardCornerRadius="24dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="09:30" android:textColor="@color/text_dark" android:textSize="13sp" android:textStyle="bold" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Slot 5: 10:00 -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.CampusFlow.Card"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_margin="4dp"
+                    android:layout_columnWeight="1"
+                    app:cardCornerRadius="24dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="10:00" android:textColor="@color/text_dark" android:textSize="13sp" android:textStyle="bold" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Slot 6: 10:30 -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.CampusFlow.Card"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_margin="4dp"
+                    android:layout_columnWeight="1"
+                    app:cardCornerRadius="24dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="10:30" android:textColor="@color/text_dark" android:textSize="13sp" android:textStyle="bold" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Slot 7: 11:00 -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.CampusFlow.Card"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_margin="4dp"
+                    android:layout_columnWeight="1"
+                    app:cardCornerRadius="24dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="11:00" android:textColor="@color/text_dark" android:textSize="13sp" android:textStyle="bold" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Slot 8: 11:30 -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.CampusFlow.Card"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_margin="4dp"
+                    android:layout_columnWeight="1"
+                    app:cardCornerRadius="24dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="11:30" android:textColor="@color/text_dark" android:textSize="13sp" android:textStyle="bold" />
+                </com.google.android.material.card.MaterialCardView>
+            </GridLayout>
+
+            <!-- Bottom Reserve Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnConfirm"
+                style="@style/Widget.CampusFlow.Button"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="16dp"
+                android:text="📅 Réserver ce créneau"
+                app:cornerRadius="28dp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
