@@ -47,15 +47,6 @@
 - **Sécurité** : Hachage des mots de passe en `SHA-256` avec sel et protection anti force-brute.
 
 ---
-
-## 🔑 Comptes de Démonstration
-
-| Rôle | Email | Mot de passe | Description |
-| :--- | :--- | :--- | :--- |
-| **👨‍🎓 Étudiant** | `etudiant@isgs.tn` | `123456` | Espace étudiant complet (ou bouton *Continuer avec Google*) |
-| **👮 Agent** | `agent@isgs.tn` | `agent123` | Espace guichet et appel vocal de la file |
-| **📊 Admin** | `admin@isgs.tn` | `admin123` | Supervision globale, BI et exports CSV |
-
 ---
 
 ## 💻 Installation & Exécution
