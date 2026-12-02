@@ -22,14 +22,12 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 /**
- * ====================================================================================
  * COMPOSANT : RegisterActivity (Module d'Inscription des Étudiants)
  * RÔLE :
  * 1. Création d'un nouveau compte étudiant dans la base de données Room.
  * 2. Calcul dynamique et temps réel de la force du mot de passe via TextWatcher.
  * 3. Hachage sécurisé du mot de passe (SHA-256) et de la réponse de sécurité.
  * 4. Contrôle de l'unicité de l'email en base (interdiction des doublons).
- * ====================================================================================
  */
 public class RegisterActivity extends AppCompatActivity {
 

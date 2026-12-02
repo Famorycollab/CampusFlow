@@ -4,10 +4,8 @@ import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 /**
- * ====================================================================================
  * ENTITÉ ROOM : AppNotification (Table SQLite 'notifications')
  * RÔLE : Modèle de données pour les notifications système et alertes de passage au guichet.
- * ====================================================================================
  */
 @Entity(tableName = "notifications")
 public class AppNotification {

@@ -6,6 +6,6 @@
         android:startColor="@color/blue_gradient_start"
         android:endColor="@color/blue_gradient_end" />
     <corners
-        android:bottomLeftRadius="24dp"
-        android:bottomRightRadius="24dp" />
+        android:bottomLeftRadius="28dp"
+        android:bottomRightRadius="28dp" />
 </shape>

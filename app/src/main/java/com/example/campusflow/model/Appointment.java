@@ -4,10 +4,8 @@ import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 /**
- * ====================================================================================
  * ENTITÉ ROOM : Appointment (Table SQLite 'appointments')
  * RÔLE : Modèle de données représentant un rendez-vous réservé sur calendrier.
- * ====================================================================================
  */
 @Entity(tableName = "appointments")
 public class Appointment {

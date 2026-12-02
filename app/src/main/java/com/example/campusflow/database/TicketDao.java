@@ -8,14 +8,12 @@ import com.example.campusflow.model.Ticket;
 import java.util.List;
 
 /**
- * ====================================================================================
  * DATA ACCESS OBJECT (DAO) : TicketDao
  * COMPOSANT : Jetpack Room DAO Interface
  * RÔLE :
  * 1. Interface de données traduisant automatiquement les annotations @Query en SQL SQLite.
  * 2. Gestion de l'algorithme de file d'attente (priorités, tickets devant, filtres par statut).
  * 3. Calculs statistiques analytiques pour le tableau de bord Admin (temps moyen d'attente, satisfaction).
- * ====================================================================================
  */
 @Dao
 public interface TicketDao {
@@ -31,6 +29,10 @@ public interface TicketDao {
     /** Récupère le ticket actif d'un étudiant (Statut WAITING ou CALLED) */
     @Query("SELECT * FROM tickets WHERE userId = :userId AND status IN ('WAITING','CALLED') LIMIT 1")
     Ticket getActiveTicket(int userId);
+
+    /** Récupère le ticket actif d'un étudiant pour un service spécifique (Statut WAITING ou CALLED) */
+    @Query("SELECT * FROM tickets WHERE userId = :userId AND serviceId = :serviceId AND status IN ('WAITING','CALLED') LIMIT 1")
+    Ticket getActiveTicketForService(int userId, int serviceId);
 
     /**
      * ALGORITHME DE FILED'ATTENTE :

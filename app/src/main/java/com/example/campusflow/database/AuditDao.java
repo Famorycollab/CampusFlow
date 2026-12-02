@@ -7,10 +7,8 @@ import com.example.campusflow.model.AuditLog;
 import java.util.List;
 
 /**
- * ====================================================================================
  * DATA ACCESS OBJECT (DAO) : AuditDao
  * RÔLE : Requêtes SQL pour l'enregistrement et la consultation du journal d'audit Admin.
- * ====================================================================================
  */
 @Dao
 public interface AuditDao {

@@ -8,12 +8,10 @@ import java.util.Calendar;
 import java.util.Locale;
 
 /**
- * ====================================================================================
  * COMPOSANT : CalendarIntegration (Synchronisation Agenda & Rappels Android)
  * RÔLE :
  * 1. Ajoute les rendez-vous confirmés dans l'application Agenda native du téléphone.
  * 2. Configure un rappel automatique 30 minutes avant le créneau réservé.
- * ====================================================================================
  */
 public class CalendarIntegration {
 
@@ -37,6 +35,7 @@ public class CalendarIntegration {
                     .putExtra(CalendarContract.Events.EVENT_LOCATION, "ISGS Sousse")
                     .putExtra(CalendarContract.Events.AVAILABILITY, CalendarContract.Events.AVAILABILITY_BUSY);
 
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             context.startActivity(intent);
         } catch (Exception e) {
             e.printStackTrace();

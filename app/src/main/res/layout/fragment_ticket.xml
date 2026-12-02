@@ -6,16 +6,37 @@
     android:background="@color/surface_bg"
     android:orientation="vertical">
 
-    <TextView
+    <!-- Barre du haut -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/blue_primary"
-        android:padding="20dp"
-        android:text="Mon ticket"
-        android:textColor="#FFFFFF"
-        android:textSize="20sp"
-        android:textStyle="bold" />
+        android:background="@color/surface_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="40dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="8dp">
+        <ImageView
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Retour"
+            android:padding="10dp"
+            android:src="@drawable/ic_back"
+            app:tint="@color/text_dark" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="Suivi de votre ticket"
+            android:textColor="@color/text_dark"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
+    <!-- Aucun ticket -->
     <LinearLayout
         android:id="@+id/layoutEmpty"
         android:layout_width="match_parent"
@@ -25,11 +46,11 @@
         android:padding="32dp"
         android:visibility="gone">
         <ImageView
-            android:layout_width="64dp"
-            android:layout_height="64dp"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
             android:background="@drawable/bg_icon_tile"
             android:contentDescription="Ticket"
-            android:padding="16dp"
+            android:padding="18dp"
             android:src="@drawable/ic_ticket"
             app:tint="@color/blue_primary" />
         <TextView
@@ -42,15 +63,13 @@
             android:textSize="16sp" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGoServices"
+            style="@style/CF.Button"
             android:layout_width="wrap_content"
-            android:layout_height="52dp"
-            android:text="Voir les services"
-            android:textAllCaps="false"
-            android:textStyle="bold"
-            app:backgroundTint="@color/blue_primary"
-            app:cornerRadius="12dp" />
+            android:layout_height="wrap_content"
+            android:text="Voir les services" />
     </LinearLayout>
 
+    <!-- Ticket en cours -->
     <ScrollView
         android:id="@+id/layoutTicket"
         android:layout_width="match_parent"
@@ -60,174 +79,126 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingStart="20dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
 
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="18dp"
-                app:cardElevation="0dp"
-                app:strokeColor="@color/stroke_soft"
-                app:strokeWidth="1dp">
+            <!-- Anneau de progression avec le numéro au centre -->
+            <FrameLayout
+                android:layout_width="250dp"
+                android:layout_height="250dp"
+                android:layout_marginTop="8dp">
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/progressQueue"
+                    android:layout_width="250dp"
+                    android:layout_height="250dp"
+                    android:max="100"
+                    android:progress="60"
+                    app:indicatorColor="@color/blue_primary"
+                    app:indicatorDirectionCircular="clockwise"
+                    app:indicatorSize="250dp"
+                    app:trackColor="@color/blue_soft"
+                    app:trackCornerRadius="8dp"
+                    app:trackThickness="14dp" />
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="20dp">
-
-                    <TextView
-                        android:id="@+id/txtService"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:textColor="@color/text_muted" />
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                    <ImageView
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/bg_icon_tile"
+                        android:contentDescription="Ticket"
+                        android:padding="11dp"
+                        android:src="@drawable/ic_ticket"
+                        app:tint="@color/blue_primary" />
                     <TextView
                         android:id="@+id/txtNumber"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:textColor="@color/blue_primary"
-                        android:textSize="56sp"
-                        android:textStyle="bold" />
-
-                    <ProgressBar
-                        android:id="@+id/progressQueue"
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="8dp"
-                        android:layout_marginTop="12dp"
-                        android:max="100"
-                        android:progressTint="@color/blue_primary" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="20dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingStart="20dp"
-                        android:paddingEnd="20dp">
-                        <TextView
-                            android:id="@+id/txtStep1"
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:background="@drawable/bg_step_circle"
-                            android:gravity="center"
-                            android:text="1"
-                            android:textColor="#FFFFFF"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
-                        <View
-                            android:layout_width="0dp"
-                            android:layout_height="2dp"
-                            android:layout_weight="1"
-                            android:background="@color/stroke_soft" />
-                        <TextView
-                            android:id="@+id/txtStep2"
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:background="@drawable/bg_step_circle"
-                            android:gravity="center"
-                            android:text="2"
-                            android:textColor="#FFFFFF"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
-                        <View
-                            android:layout_width="0dp"
-                            android:layout_height="2dp"
-                            android:layout_weight="1"
-                            android:background="@color/stroke_soft" />
-                        <TextView
-                            android:id="@+id/txtStep3"
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:background="@drawable/bg_step_circle"
-                            android:gravity="center"
-                            android:text="3"
-                            android:textColor="#FFFFFF"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:orientation="horizontal">
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="start"
-                            android:text="En attente"
-                            android:textColor="@color/text_muted"
-                            android:textSize="12sp" />
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="center"
-                            android:text="Votre tour"
-                            android:textColor="@color/text_muted"
-                            android:textSize="12sp" />
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="end"
-                            android:text="Servi"
-                            android:textColor="@color/text_muted"
-                            android:textSize="12sp" />
-                    </LinearLayout>
+                        android:textColor="@color/blue_primary"
+                        android:textSize="44sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+            </FrameLayout>
 
-            <com.google.android.material.card.MaterialCardView
+            <TextView
+                android:id="@+id/txtService"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/text_muted"
+                android:textSize="14sp" />
+
+            <!-- Étapes : gardées pour le code Java, masquées -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone">
+                <TextView android:id="@+id/txtStep1" android:layout_width="28dp" android:layout_height="28dp" android:background="@drawable/bg_step_circle" />
+                <TextView android:id="@+id/txtStep2" android:layout_width="28dp" android:layout_height="28dp" android:background="@drawable/bg_step_circle" />
+                <TextView android:id="@+id/txtStep3" android:layout_width="28dp" android:layout_height="28dp" android:background="@drawable/bg_step_circle" />
+            </LinearLayout>
+
+            <!-- Position et temps -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="18dp"
-                app:cardElevation="0dp"
-                app:strokeColor="@color/stroke_soft"
-                app:strokeWidth="1dp">
-                <LinearLayout
-                    android:layout_width="match_parent"
+                android:layout_marginTop="18dp"
+                android:orientation="horizontal">
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:padding="18dp">
+                    android:layout_weight="1"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/stroke_soft"
+                    app:strokeWidth="1dp">
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:gravity="center"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        android:padding="16dp">
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Position actuelle"
+                            android:text="Position dans la file"
                             android:textColor="@color/text_muted"
                             android:textSize="12sp" />
                         <TextView
                             android:id="@+id/txtPosition"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
                             android:textColor="@color/text_dark"
-                            android:textSize="26sp"
+                            android:textSize="24sp"
                             android:textStyle="bold" />
                     </LinearLayout>
-                    <View
-                        android:layout_width="1dp"
-                        android:layout_height="match_parent"
-                        android:background="@color/stroke_soft" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/stroke_soft"
+                    app:strokeWidth="1dp">
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:gravity="center"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        android:padding="16dp">
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -238,13 +209,15 @@
                             android:id="@+id/txtTime"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
                             android:textColor="@color/text_dark"
-                            android:textSize="26sp"
+                            android:textSize="24sp"
                             android:textStyle="bold" />
                     </LinearLayout>
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
 
+            <!-- Information -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -262,7 +235,7 @@
                         android:layout_width="40dp"
                         android:layout_height="40dp"
                         android:background="@drawable/bg_avatar"
-                        android:contentDescription="Alerte"
+                        android:contentDescription="Information"
                         android:padding="9dp"
                         android:src="@drawable/ic_bell"
                         app:tint="@color/blue_primary" />
@@ -283,6 +256,7 @@
                             android:id="@+id/txtInfoText"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
                             android:textColor="@color/text_muted"
                             android:textSize="13sp" />
                     </LinearLayout>
@@ -291,28 +265,22 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnConfirm"
+                style="@style/CF.Button.Success"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="Je suis là, je confirme ma présence"
-                android:textAllCaps="false"
-                android:textStyle="bold"
-                android:visibility="gone"
-                app:backgroundTint="@color/green_ok"
-                app:cornerRadius="14dp" />
+                android:visibility="gone" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCancel"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/CF.Button.Danger"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:text="Annuler mon ticket"
-                android:textAllCaps="false"
-                android:textColor="@color/red_alert"
-                android:textStyle="bold"
-                app:cornerRadius="14dp"
-                app:strokeColor="@color/red_alert" />
+                app:icon="@drawable/ic_close"
+                app:iconTint="@color/red_alert" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

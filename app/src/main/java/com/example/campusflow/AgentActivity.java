@@ -24,13 +24,12 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.List;
 
 /**
- * ====================================================================================
  * COMPOSANT : AgentActivity (Espace Agent & Gestion des Dossiers)
  * RÔLE :
  * 1. Gestion de la file d'attente (Appeler le prochain, marquer absent, etc.).
  * 2. Permet à l'agent d'importer/vérifier les pièces justificatives des étudiants (Intent.ACTION_GET_CONTENT).
  * 3. Validation ou rejet en temps réel des dossiers déposés.
- * ====================================================================================
+ * 4. Ouverture du Chatbot d'Assistance IA (CampusBot).
  */
 public class AgentActivity extends AppCompatActivity {
     private int serviceId;
@@ -92,6 +91,12 @@ public class AgentActivity extends AppCompatActivity {
         View btnVerifyDocs = findViewById(R.id.btnVerifyDocs);
         if (btnVerifyDocs != null) {
             btnVerifyDocs.setOnClickListener(v -> showRequestsDialog());
+        }
+
+        // Bouton pour ouvrir CampusBot (Assistant IA pour Agent)
+        View btnBot = findViewById(R.id.btnOpenCampusBot);
+        if (btnBot != null) {
+            btnBot.setOnClickListener(v -> startActivity(new Intent(AgentActivity.this, CampusBotActivity.class)));
         }
 
         View btnRequests = findViewById(R.id.btnRequests);

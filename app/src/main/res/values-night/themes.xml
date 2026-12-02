@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Base.Theme.CampusFlow" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/blue_primary</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <item name="colorPrimaryContainer">@color/blue_soft</item>
-        <item name="colorOnPrimaryContainer">@color/blue_dark</item>
-        <item name="colorSecondaryContainer">@color/blue_soft</item>
-        <item name="colorOnSecondaryContainer">@color/blue_dark</item>
-        <item name="colorSurface">@color/white</item>
-        <item name="colorOnSurface">@color/text_dark</item>
-        <item name="android:statusBarColor">@color/blue_primary</item>
-        <item name="android:windowBackground">@color/surface_bg</item>
+    <style name="Base.Theme.CampusFlow" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#6366F1</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#1E1B4B</item>
+        <item name="colorOnPrimaryContainer">#E0E7FF</item>
+        <item name="colorSecondaryContainer">#1E293B</item>
+        <item name="colorOnSecondaryContainer">#F8FAFC</item>
+        <item name="colorSurface">#1E293B</item>
+        <item name="colorOnSurface">#F8FAFC</item>
+        <item name="android:statusBarColor">#0F172A</item>
+        <item name="android:windowBackground">#0F172A</item>
     </style>
     <style name="Theme.CampusFlow" parent="Base.Theme.CampusFlow"/>
 </resources>

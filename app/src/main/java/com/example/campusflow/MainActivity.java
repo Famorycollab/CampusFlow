@@ -24,9 +24,11 @@ import com.google.android.material.snackbar.Snackbar;
 /**
  * ====================================================================================
  * PAGE PRINCIPALE : MainActivity (Espace Étudiant)
- * NOTION DE NAVIGATION EXPLICATIVE :
- * Cette classe contient la barre de navigation du bas (BottomNavigationView) avec 4 onglets
- * (Accueil, Carte, Services, Profil) correspondant exactement à la maquette.
+ * ARCHITECTURE : Single-Activity Architecture / Fragment Navigation
+ * RÔLE PÉDAGOGIQUE POUR LA SOUTENANCE :
+ * 1. Cette classe gère le conteneur principal de l'espace étudiant.
+ * 2. Elle implémente une barre de navigation du bas (BottomNavigationView) permettant
+ *    de basculer dynamiquement entre les différents fragments (Accueil, Carte, Services, Profil).
  * ====================================================================================
  */
 public class MainActivity extends AppCompatActivity {
@@ -38,14 +40,14 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // --- ÉTAPE 1 : Sécurité - Vérifie si l'utilisateur est connecté ---
+        // --- ÉTAPE 1 : Sécurité & Authentification ---
         if (!new SessionManager(this).isLoggedIn()) {
             startActivity(new Intent(this, LoginActivity.class));
             finish();
             return;
         }
 
-        // --- ÉTAPE 2 : Barre de navigation du bas ---
+        // --- ÉTAPE 2 : Initialisation de la Navigation du Bas ---
         bottomNav = findViewById(R.id.bottomNav);
 
         bottomNav.setOnItemSelectedListener(item -> {
@@ -55,7 +57,7 @@ public class MainActivity extends AppCompatActivity {
             if (id == R.id.nav_map) fragmentCible = new CampusMapFragment();
             else if (id == R.id.nav_services) fragmentCible = new ServicesFragment();
             else if (id == R.id.nav_profile) fragmentCible = new ProfileFragment();
-            else fragmentCible = new HomeFragment(); // Par défaut : Accueil
+            else fragmentCible = new HomeFragment(); // Par défaut : Écran d'accueil
 
             FragmentManager fm = getSupportFragmentManager();
             fm.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
@@ -67,6 +69,7 @@ public class MainActivity extends AppCompatActivity {
             return true;
         });
 
+        // --- ÉTAPE 3 : Gestion des Permissions Android 13+ (Notifications Push) ---
         if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(this,
                 Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this,
@@ -78,24 +81,24 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * Méthode de compatibilité pour rafraîchir les badges (appelée par certains fragments).
-     */
     public void refreshBadges() {
-        // Optionnel
+        // Logique de rafraîchissement optionnelle des indicateurs non lus
     }
 
     /**
-     * Permet de naviguer vers un onglet ou d'ouvrir un fragment spécifique (Ticket, RDV, etc.).
+     * Navigation programmatique sécurisée vers n'importe quel onglet ou écran.
+     * @param menuItemId Identifiant du menu cible
      */
     public void goTo(int menuItemId) {
-        if (bottomNav != null) {
-            try {
+        // Vérifie si l'identifiant fait partie du menu du bas (4 onglets)
+        if (menuItemId == R.id.nav_home || menuItemId == R.id.nav_map || menuItemId == R.id.nav_services || menuItemId == R.id.nav_profile) {
+            if (bottomNav != null) {
                 bottomNav.setSelectedItemId(menuItemId);
                 return;
-            } catch (Exception ignored) {}
+            }
         }
-        // Si l'ID n'est pas dans la barre du bas (ex: Ticket ou RDV), charger le fragment directement
+
+        // Pour les onglets hors barre du bas (ex: Ticket en cours, Rendez-vous)
         Fragment f;
         if (menuItemId == R.id.nav_ticket) f = new TicketFragment();
         else if (menuItemId == R.id.nav_appointments) f = new AppointmentsFragment();

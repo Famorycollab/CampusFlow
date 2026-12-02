@@ -13,13 +13,11 @@ import com.google.zxing.BarcodeFormat;
 import com.journeyapps.barcodescanner.BarcodeEncoder;
 
 /**
- * ====================================================================================
  * COMPOSANT : StudentBadgeActivity (Carte Étudiante Numérique & QR Code)
  * RÔLE :
  * 1. Affiche la carte d'étudiant numérique avec le nom, prénom et email de l'étudiant.
  * 2. Génère un QR Code unique d'identification grâce à la bibliothèque ZXing.
  * 3. Permet de partager les coordonnées de l'étudiant via un Intent implicite.
- * ====================================================================================
  */
 public class StudentBadgeActivity extends AppCompatActivity {
     @Override

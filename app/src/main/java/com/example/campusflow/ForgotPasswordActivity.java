@@ -13,13 +13,11 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 /**
- * ====================================================================================
  * COMPOSANT : ForgotPasswordActivity (Récupération de Mot de Passe Sécurisée)
  * RÔLE :
  * 1. Processus en 2 étapes : Recherche du compte par Email, puis vérification de la question de sécurité.
  * 2. Protection contre les attaques par force brute (Blocage temporaire après 3 échecs).
  * 3. Réinitialisation du mot de passe avec hachage SHA-256 en base Room.
- * ====================================================================================
  */
 public class ForgotPasswordActivity extends AppCompatActivity {
 

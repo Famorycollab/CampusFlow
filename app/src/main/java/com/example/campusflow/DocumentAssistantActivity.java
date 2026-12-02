@@ -20,6 +20,7 @@ import androidx.core.view.ViewCompat;
 import com.example.campusflow.database.AppDatabase;
 import com.example.campusflow.model.CampusService;
 import com.example.campusflow.model.ProcedureRequest;
+import com.example.campusflow.utils.CelebrationDialog;
 import com.example.campusflow.utils.Procedures;
 import com.example.campusflow.utils.Procedures.Procedure;
 import com.example.campusflow.utils.SessionManager;
@@ -29,13 +30,12 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * ====================================================================================
  * COMPOSANT : DocumentAssistantActivity (Mes demandes - Meta Product Design System)
  * RÔLE :
  * 1. Interface Meta-style (Threads / Instagram / Facebook Design Language) pour le suivi de demandes.
  * 2. Onglets Segment Pills souples, cartes épurées avec bordures #E5E7EB, et badges pastels.
  * 3. Importation réelle de fichiers justificatifs (Intent.ACTION_GET_CONTENT) et soumission Room.
- * ====================================================================================
+ * 4. Déclenchement de l'animation festive CelebrationDialog lors de la soumission.
  */
 public class DocumentAssistantActivity extends AppCompatActivity {
 
@@ -342,6 +342,7 @@ public class DocumentAssistantActivity extends AppCompatActivity {
                         System.currentTimeMillis()
                 );
                 db.requestDao().insert(req);
+                CelebrationDialog.show(this, "📄", "Dossier Transmis !", "Votre demande '" + p.title + "' a été soumise avec succès au guichet.");
                 Toast.makeText(this, "Dossier soumis avec succès !", Toast.LENGTH_LONG).show();
                 currentTab = 0;
                 updateTabs();

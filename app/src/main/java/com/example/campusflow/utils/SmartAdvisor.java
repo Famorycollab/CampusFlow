@@ -9,13 +9,11 @@ import java.util.Date;
 import java.util.Locale;
 
 /**
- * ====================================================================================
  * COMPOSANT : SmartAdvisor (Moteur de Prévision d'Affluence & Conseils)
  * RÔLE :
  * 1. Applique l'algorithme de MOYENNE MOBILE ET INDICES SAISONNIERS (TD de Prévision ISGS).
  * 2. Analyse le volume historique horaire des tickets pour prédire les pics d'affluence.
  * 3. Délivre des conseils personnalisés à l'étudiant (ex: "Forte affluence à 10h, venez plutôt à 14h").
- * ====================================================================================
  */
 public class SmartAdvisor {
 

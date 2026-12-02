@@ -25,6 +25,7 @@ import com.example.campusflow.model.User;
 import com.example.campusflow.utils.Constants;
 import com.example.campusflow.utils.DateHelper;
 import com.example.campusflow.utils.QrUtils;
+import com.example.campusflow.utils.ReportExporter;
 import com.example.campusflow.utils.SecurityUtils;
 import com.example.campusflow.utils.SessionManager;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -38,15 +39,13 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * ====================================================================================
  * PAGE ADMINISTRATEUR : AdminActivity (Supervision & Administration Globale ISGS)
  * ARCHITECTURE : Activity / Room Database Controller
  * RÔLE :
  * 1. Présentation des KPI analytiques (étudiants, tickets, rendez-vous, satisfaction).
  * 2. Visualisation graphique du volume de tickets par service (Histogramme horizontal).
  * 3. Gestion des guichets/services universitaires (ajout, modification, ouverture/fermeture).
- * 4. Gestion des comptes agents et génération de QR Codes pour chaque service.
- * ====================================================================================
+ * 4. Navigation vers le Dashboard BI, les Statistiques Détaillées, CampusBot et les Exports.
  */
 public class AdminActivity extends AppCompatActivity {
 
@@ -59,7 +58,6 @@ public class AdminActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin);
 
-        // Instance Room Database pour récupérer et modifier les données du campus
         db = AppDatabase.getInstance(this);
 
         gridStats = findViewById(R.id.gridStats);
@@ -67,7 +65,7 @@ public class AdminActivity extends AppCompatActivity {
         layoutServices = findViewById(R.id.layoutServices);
         layoutAgents = findViewById(R.id.layoutAgents);
 
-        // --- ÉTAPE 1 : Gestion de la Déconnexion ---
+        // Déconnexion
         findViewById(R.id.btnLogout).setOnClickListener(v -> {
             new SessionManager(this).logout();
             Intent i = new Intent(this, LoginActivity.class);
@@ -75,13 +73,34 @@ public class AdminActivity extends AppCompatActivity {
             startActivity(i);
         });
 
-        // --- ÉTAPE 2 : Redirection vers le Module de Statistiques Avancées ---
+        // 1. Interface Statistiques & Rapport CSV
         View btnStats = findViewById(R.id.btnStats);
         if (btnStats != null) {
-            btnStats.setOnClickListener(v -> startActivity(new Intent(this, StatsActivity.class)));
+            btnStats.setOnClickListener(v -> {
+                String[] options = {"📊 Voir les statistiques détaillées", "📄 Exporter & Partager le rapport mensuel (CSV)"};
+                new MaterialAlertDialogBuilder(this)
+                        .setTitle("Rapports & Statistiques Admin")
+                        .setItems(options, (d, which) -> {
+                            if (which == 0) startActivity(new Intent(this, StatsActivity.class));
+                            else ReportExporter.exportAndShareReport(this);
+                        })
+                        .show();
+            });
         }
 
-        // --- ÉTAPE 3 : Actions d'Ajout de Services et Agents ---
+        // 2. Interface Dashboard BI & Simulation
+        View btnBi = findViewById(R.id.btnBiDashboard);
+        if (btnBi != null) {
+            btnBi.setOnClickListener(v -> startActivity(new Intent(this, BiDashboardActivity.class)));
+        }
+
+        // 3. Bouton CampusBot Admin
+        View btnBot = findViewById(R.id.btnOpenCampusBot);
+        if (btnBot != null) {
+            btnBot.setOnClickListener(v -> startActivity(new Intent(this, CampusBotActivity.class)));
+        }
+
+        // 4. Actions d'Ajout de Services et Agents
         findViewById(R.id.btnAddService).setOnClickListener(v -> showServiceDialog(null));
         findViewById(R.id.btnAddAgent).setOnClickListener(v -> showAgentDialog());
     }
@@ -89,20 +108,15 @@ public class AdminActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Recharge dynamiquement les données du tableau de bord à chaque affichage
         load();
     }
 
-    /**
-     * Interroge la base Room et construit l'interface graphique d'administration.
-     */
     private void load() {
         gridStats.removeAllViews();
         layoutBars.removeAllViews();
         layoutServices.removeAllViews();
         layoutAgents.removeAllViews();
 
-        // 1. Calcul et affichage des 8 cartes KPI statistiques
         addStat(String.valueOf(db.userDao().countByRole(Constants.ROLE_STUDENT)), "Étudiants inscrits");
         addStat(String.valueOf(db.userDao().countByRole(Constants.ROLE_AGENT)), "Agents");
         addStat(String.valueOf(db.ticketDao().countAll()), "Tickets délivrés");
@@ -113,7 +127,6 @@ public class AdminActivity extends AppCompatActivity {
         addStat(db.ticketDao().countRated() == 0 ? "—"
                 : String.format(Locale.FRANCE, "%.1f / 5", db.ticketDao().averageRating()), "Satisfaction");
 
-        // 2. Construction de l'histogramme de fréquentation par service
         List<CampusService> services = db.serviceDao().getAll();
         int max = 1;
         for (CampusService s : services) {
@@ -124,7 +137,6 @@ public class AdminActivity extends AppCompatActivity {
             addServiceRow(s);
         }
 
-        // 3. Construction de la liste des agents de guichet
         for (User a : db.userDao().getAgents()) {
             CampusService s = db.serviceDao().getById(a.serviceId);
             TextView t = new TextView(this);
@@ -137,9 +149,6 @@ public class AdminActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * Génère un mot de passe temporaire aléatoire pour un agent.
-     */
     private void resetAgentPassword(User a) {
         new MaterialAlertDialogBuilder(this)
                 .setTitle("Réinitialiser le mot de passe ?")
@@ -369,9 +378,6 @@ public class AdminActivity extends AppCompatActivity {
         });
     }
 
-    /**
-     * Génère et affiche le QR Code associé à un service universitaire.
-     */
     private void showQr(CampusService s) {
         try {
             Bitmap bmp = new BarcodeEncoder().encodeBitmap(QrUtils.build(s.id), BarcodeFormat.QR_CODE, 700, 700);

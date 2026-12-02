@@ -10,20 +10,19 @@ import com.example.campusflow.model.AppNotification;
 import com.example.campusflow.model.AuditLog;
 import com.example.campusflow.model.CampusService;
 import com.example.campusflow.model.ProcedureRequest;
+import com.example.campusflow.model.ServiceReview;
 import com.example.campusflow.model.Ticket;
 import com.example.campusflow.model.User;
 
 /**
- * ====================================================================================
  * BASE DE DONNÉES : AppDatabase (Gestionnaire ORM SQLite de l'Application)
  * ARCHITECTURE : Jetpack Room Database / Singleton Pattern
  * RÔLE :
- * 1. Définit les 8 entités (Tables SQLite) : User, CampusService, Ticket, AppNotification,
- *    Appointment, AppAnnouncement, AuditLog, ProcedureRequest.
+ * 1. Définit les entités (Tables SQLite) : User, CampusService, Ticket, AppNotification,
+ *    Appointment, AppAnnouncement, AuditLog, ProcedureRequest, ServiceReview.
  * 2. Déclare les méthodes abstraites permettant d'obtenir chaque DAO (Data Access Object).
  * 3. Garantit l'existence d'une instance unique (Pattern Singleton `getInstance`)
  *    pour éviter les conflits d'accès concurrents au fichier SQLite `campusflow.db`.
- * ====================================================================================
  */
 @Database(
     entities = {
@@ -34,9 +33,10 @@ import com.example.campusflow.model.User;
         Appointment.class,
         AppAnnouncement.class,
         AuditLog.class,
-        ProcedureRequest.class
+        ProcedureRequest.class,
+        ServiceReview.class
     },
-    version = 12,
+    version = 13,
     exportSchema = false
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -50,6 +50,7 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract AnnouncementDao announcementDao();
     public abstract AuditDao auditDao();
     public abstract RequestDao requestDao();
+    public abstract ReviewDao reviewDao();
 
     // Variable statique contenant l'unique instance de la base de données (Singleton)
     private static AppDatabase instance;

@@ -6,12 +6,10 @@ import com.example.campusflow.model.AuditLog;
 import com.example.campusflow.model.User;
 
 /**
- * ====================================================================================
  * COMPOSANT : AuditManager (Journal d'Activité Admin & Blocage de Comptes)
  * RÔLE :
  * 1. Enregistre les actions d'administration (création d'agent, fermeture de guichet, réinitialisation mot de passe).
  * 2. Gère le blocage et déblocage d'accès des comptes utilisateurs.
- * ====================================================================================
  */
 public class AuditManager {
 

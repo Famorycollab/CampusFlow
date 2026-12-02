@@ -7,10 +7,8 @@ import com.example.campusflow.model.AppAnnouncement;
 import java.util.List;
 
 /**
- * ====================================================================================
  * DATA ACCESS OBJECT (DAO) : AnnouncementDao
  * RÔLE : Requêtes SQL pour l'affichage des annonces et communiqués du campus ISGS.
- * ====================================================================================
  */
 @Dao
 public interface AnnouncementDao {

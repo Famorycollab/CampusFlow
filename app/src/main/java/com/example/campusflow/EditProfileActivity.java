@@ -11,12 +11,10 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 /**
- * ====================================================================================
  * COMPOSANT : EditProfileActivity (Modification du Profil Utilisateur)
  * RÔLE :
  * 1. Permet à l'étudiant de modifier son nom complet dans Room et la session.
  * 2. Permet le changement sécurisé de mot de passe avec vérification de l'ancien mot de passe (SHA-256).
- * ====================================================================================
  */
 public class EditProfileActivity extends AppCompatActivity {
 

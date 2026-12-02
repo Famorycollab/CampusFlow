@@ -1,8 +1,12 @@
 package com.example.campusflow;
 
+import android.content.Context;
 import android.content.Intent;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.os.Bundle;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.GridLayout;
@@ -22,33 +26,41 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * ====================================================================================
- * COMPOSANT : StatsActivity (Statistiques & Graphiques d'Activité)
- * RÔLE :
- * 1. Présente les KPI statistiques globaux (attente moyenne, heure de pointe, service top).
- * 2. Dessine dynamiquement un histogramme d'activité sur 7 jours avec `LinearLayout` et `View`.
- * 3. Génération de données d'historique de démonstration (DataSeeder).
- * ====================================================================================
+ * CLASSE : StatsActivity (Statistiques Avancées & Graphiques Canvas 2D)
+ * - onDraw(Canvas canvas) : Méthode graphique d'Android pour dessiner des formes géométriques
+ *   et des courbes mathématiques directement sur l'écran (Line Chart & Scatter Plot).
+ * - Paint & Path : Outils graphiques pour définir la couleur, l'épaisseur du trait et tracer le chemin.
+ * - DataSeeder.generateHistory() : Générateur de 120 tickets factices pour illustrer les statistiques.
  */
 public class StatsActivity extends AppCompatActivity {
+
+    // Déclaration des variables de la base de données et des conteneurs graphiques
     private AppDatabase db;
     private GridLayout gridKpi;
     private LinearLayout layoutChart, layoutTable;
     private String report = "";
 
+    /**
+     * CYCLE DE VIE : onCreate
+     * Initialise l'activité de statistiques et configure les boutons de partage et de démo.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_stats);
+        setContentView(R.layout.activity_stats); // Associe ce code au fichier XML 'activity_stats.xml'
 
+        // 1. Récupération de l'instance de la base de données Room
         db = AppDatabase.getInstance(this);
+        
+        // 2. Liaison des vues graphiques par leur ID
         gridKpi = findViewById(R.id.gridKpi);
         layoutChart = findViewById(R.id.layoutChart);
         layoutTable = findViewById(R.id.layoutTable);
 
+        // 3. Bouton retour en arrière
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 
-        // Partager le rapport par Intent
+        // 4. Bouton de partage du rapport statistique via un Intent implicite (texte brut)
         findViewById(R.id.btnShare).setOnClickListener(v -> {
             Intent i = new Intent(Intent.ACTION_SEND);
             i.setType("text/plain");
@@ -57,46 +69,62 @@ public class StatsActivity extends AppCompatActivity {
             startActivity(Intent.createChooser(i, "Partager le rapport"));
         });
 
-        // Générer des données d'historique pour la démonstration devant le prof
+        // 5. Bouton de génération de données de démonstration (120 tickets sur 7 jours)
         findViewById(R.id.btnDemo).setOnClickListener(v ->
                 new MaterialAlertDialogBuilder(this)
                         .setTitle("Données de démonstration")
-                        .setMessage("Ajoute environ 120 tickets sur les 7 derniers jours pour illustrer les statistiques. À utiliser uniquement pour la démonstration.")
+                        .setMessage("Ajoute environ 120 tickets sur les 7 derniers jours pour illustrer les statistiques.")
                         .setPositiveButton("Générer", (d, w) -> {
-                            DataSeeder.generateHistory(this);
-                            load();
+                            DataSeeder.generateHistory(this); // Appelle le générateur d'historique
+                            load(); // Recharge les statistiques à l'écran
                         })
                         .setNegativeButton("Annuler", null)
                         .show());
 
+        // 6. Bouton pour effacer les données de démonstration
         findViewById(R.id.btnClearDemo).setOnClickListener(v -> {
             db.ticketDao().deleteDemoHistory();
             load();
         });
     }
 
+    /**
+     * CYCLE DE VIE : onResume
+     * Recharge toutes les statistiques dès que l'écran redevient visible.
+     */
     @Override
     protected void onResume() {
         super.onResume();
         load();
     }
 
+    /**
+     * Interroge la base de données Room pour calculer les KPIs, dessiner le graphique et remplir le tableau.
+     */
     private void load() {
+        // Nettoie les anciens conteneurs pour éviter les doublons
         gridKpi.removeAllViews();
         layoutChart.removeAllViews();
         layoutTable.removeAllViews();
 
-        int total = db.ticketDao().countAll();
-        int done = db.ticketDao().countByStatus(Constants.STATUS_DONE);
-        int cancelled = db.ticketDao().countByStatus(Constants.STATUS_CANCELLED);
-        int noShow = db.ticketDao().countByStatus(Constants.STATUS_ABSENT);
-        String avgWait = formatDuration(db.ticketDao().avgWaitMs());
-        String peak = peakHour();
-        String top = topService();
+        // Requêtes SQL DAO pour extraire les indicateurs clés (KPIs)
+        int total = db.ticketDao().countAll(); // Total de tickets
+        int done = db.ticketDao().countByStatus(Constants.STATUS_DONE); // Tickets traités
+        int cancelled = db.ticketDao().countByStatus(Constants.STATUS_CANCELLED); // Annulés
+        int noShow = db.ticketDao().countByStatus(Constants.STATUS_ABSENT); // Absents
+        
+        String avgWait = formatDuration(db.ticketDao().avgWaitMs()); // Attente moyenne
+        String peak = peakHour(); // Heure de pointe
+        String top = topService(); // Service le plus demandé
+        
+        // Calcul du taux d'annulation en pourcentage
         String rate = total == 0 ? "0 %" : Math.round(100f * cancelled / total) + " %";
+        
+        // Note moyenne de satisfaction
         String sat = db.ticketDao().countRated() == 0 ? "—"
                 : String.format(Locale.FRANCE, "%.1f / 5", db.ticketDao().averageRating());
 
+        // Ajout des cartes KPI dans la grille
         addKpi(avgWait, "Attente moyenne");
         addKpi(peak, "Heure de pointe");
         addKpi(top, "Service le plus demandé");
@@ -104,6 +132,7 @@ public class StatsActivity extends AppCompatActivity {
         addKpi(String.valueOf(noShow), "Absences");
         addKpi(sat, "Satisfaction");
 
+        // Construction du texte brut du rapport pour le partage
         StringBuilder sb = new StringBuilder();
         sb.append("Rapport CampusFlow du ").append(DateHelper.toDisplay(DateHelper.todayIso())).append("\n\n");
         sb.append("Indicateur;Valeur\n");
@@ -114,10 +143,11 @@ public class StatsActivity extends AppCompatActivity {
         sb.append("Attente moyenne;").append(avgWait).append("\n");
         sb.append("Heure de pointe;").append(peak).append("\n");
         sb.append("Satisfaction;").append(sat).append("\n\n");
-        sb.append("Service;Tickets;Traités;Annulés;Absents\n");
 
-        drawChart();
+        // Dessine la courbe de tendance et le nuage de points Canvas
+        drawChartAndScatter();
 
+        // Parcourt tous les services pour afficher les statistiques détaillées par guichet
         for (CampusService s : db.serviceDao().getAll()) {
             int n = db.ticketDao().countAllForService(s.id);
             int d = db.ticketDao().countByServiceAndStatus(s.id, Constants.STATUS_DONE);
@@ -137,68 +167,38 @@ public class StatsActivity extends AppCompatActivity {
     }
 
     /**
-     * Dessine dynamiquement l'histogramme des 7 derniers jours.
+     * Prépare les données sur 7 jours et ajoute la vue personnalisée LineAndScatterChartView.
      */
-    private void drawChart() {
+    private void drawChartAndScatter() {
         Calendar cal = Calendar.getInstance();
         cal.set(Calendar.HOUR_OF_DAY, 0);
         cal.set(Calendar.MINUTE, 0);
         cal.set(Calendar.SECOND, 0);
         cal.set(Calendar.MILLISECOND, 0);
-        cal.add(Calendar.DAY_OF_YEAR, -6);
+        cal.add(Calendar.DAY_OF_YEAR, -6); // Remonte à 6 jours en arrière
 
         SimpleDateFormat fmt = new SimpleDateFormat("EEE", Locale.FRANCE);
         int[] counts = new int[7];
         String[] labels = new String[7];
-        int max = 1;
         for (int i = 0; i < 7; i++) {
             long from = cal.getTimeInMillis();
             labels[i] = fmt.format(cal.getTime());
             cal.add(Calendar.DAY_OF_YEAR, 1);
             counts[i] = db.ticketDao().countBetween(from, cal.getTimeInMillis());
-            max = Math.max(max, counts[i]);
         }
 
-        int maxBarPx = dp(140);
-        for (int i = 0; i < 7; i++) {
-            LinearLayout col = new LinearLayout(this);
-            col.setOrientation(LinearLayout.VERTICAL);
-            col.setGravity(Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-
-            TextView value = new TextView(this);
-            value.setText(String.valueOf(counts[i]));
-            value.setTextSize(11);
-            value.setGravity(Gravity.CENTER);
-            value.setTextColor(ContextCompat.getColor(this, R.color.text_muted));
-
-            int h = counts[i] == 0 ? dp(2) : Math.max(dp(4), maxBarPx * counts[i] / max);
-            View bar = new View(this);
-            bar.setBackgroundColor(ContextCompat.getColor(this, R.color.blue_primary));
-
-            TextView label = new TextView(this);
-            label.setText(labels[i]);
-            label.setTextSize(11);
-            label.setGravity(Gravity.CENTER);
-            label.setTextColor(ContextCompat.getColor(this, R.color.text_dark));
-
-            col.addView(value, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            col.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h));
-            col.addView(label, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-            lp.setMargins(dp(3), 0, dp(3), 0);
-            layoutChart.addView(col, lp);
-        }
+        // Instancie le composant graphique Canvas personnalisé
+        LineAndScatterChartView chartView = new LineAndScatterChartView(this);
+        chartView.setData(counts, labels);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(180));
+        layoutChart.addView(chartView, lp);
     }
 
+    /** Ajoute une carte KPI individuelle dans la grille statistique. */
     private void addKpi(String value, String label) {
         View v = getLayoutInflater().inflate(R.layout.view_stat, gridKpi, false);
-        TextView tv = v.findViewById(R.id.txtValue);
-        tv.setText(value);
-        tv.setTextSize(value.length() > 8 ? 17 : 26);
+        ((TextView) v.findViewById(R.id.txtValue)).setText(value);
         ((TextView) v.findViewById(R.id.txtLabel)).setText(label);
         GridLayout.LayoutParams lp = new GridLayout.LayoutParams(
                 GridLayout.spec(GridLayout.UNDEFINED),
@@ -208,6 +208,7 @@ public class StatsActivity extends AppCompatActivity {
         gridKpi.addView(v, lp);
     }
 
+    /** Calcule l'heure de pointe de fréquentation sur le campus. */
     private String peakHour() {
         List<Long> all = db.ticketDao().getAllCreatedAt();
         if (all.isEmpty()) return "—";
@@ -224,6 +225,7 @@ public class StatsActivity extends AppCompatActivity {
         return String.format(Locale.US, "%02dh-%02dh", best, best + 1);
     }
 
+    /** Détermine le service universitaire le plus sollicité. */
     private String topService() {
         String best = "—";
         int max = 0;
@@ -237,6 +239,7 @@ public class StatsActivity extends AppCompatActivity {
         return best;
     }
 
+    /** Formate une durée en millisecondes en texte lisible (secondes ou minutes). */
     private String formatDuration(double ms) {
         if (ms <= 0) return "—";
         long sec = Math.round(ms / 1000.0);
@@ -244,7 +247,91 @@ public class StatsActivity extends AppCompatActivity {
         return String.format(Locale.US, "%d min %02d s", sec / 60, sec % 60);
     }
 
+    /** Convertit les dp en pixels. */
     private int dp(int v) {
         return (int) (v * getResources().getDisplayMetrics().density);
+    }
+
+    /**
+     * ====================================================================================
+     * COMPOSANT GRAPHIQUE INTERNE : LineAndScatterChartView
+     * Dessine en 2D Canvas une courbe de tendance (Line Chart) et un nuage de points (Scatter Plot).
+     * ====================================================================================
+     */
+    public static class LineAndScatterChartView extends View {
+        private int[] dataPoints = {12, 28, 45, 32, 18, 24, 15};
+        private String[] labels = {"Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"};
+
+        public LineAndScatterChartView(Context context) {
+            super(context);
+        }
+
+        public void setData(int[] points, String[] lbls) {
+            if (points != null && points.length > 0) {
+                this.dataPoints = points;
+                this.labels = lbls;
+                invalidate(); // Demande le redessin de la vue
+            }
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            int width = getWidth();
+            int height = getHeight();
+            if (width == 0 || height == 0) return;
+
+            // Pinceau pour tracer la ligne bleue de la courbe
+            Paint linePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            linePaint.setColor(Color.parseColor("#0B5BE6"));
+            linePaint.setStrokeWidth(6f);
+            linePaint.setStyle(Paint.Style.STROKE);
+
+            // Pinceau pour les points principaux de la courbe
+            Paint dotPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            dotPaint.setColor(Color.parseColor("#4F46E5"));
+            dotPaint.setStyle(Paint.Style.FILL);
+
+            // Pinceau pour le nuage de points (Scatter Plot)
+            Paint scatterPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            scatterPaint.setColor(Color.parseColor("#10B981"));
+            scatterPaint.setAlpha(180);
+
+            // Pinceau pour les étiquettes de texte sous le graphique
+            Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            textPaint.setColor(Color.parseColor("#64748B"));
+            textPaint.setTextSize(28f);
+            textPaint.setTextAlign(Paint.Align.CENTER);
+
+            int max = 1;
+            for (int p : dataPoints) max = Math.max(max, p);
+
+            float stepX = width / (float) (dataPoints.length + 1);
+            Path path = new Path();
+
+            for (int i = 0; i < dataPoints.length; i++) {
+                float x = stepX * (i + 1);
+                float y = height - (dataPoints[i] / (float) max) * (height - 80) - 40;
+
+                if (i == 0) path.moveTo(x, y);
+                else path.lineTo(x, y);
+
+                // Dessine le nuage de points dispersés (Scatter Plot) autour de la courbe
+                canvas.drawCircle(x, y - 12, 10f, scatterPaint);
+                canvas.drawCircle(x + 14, y + 16, 7f, scatterPaint);
+                canvas.drawCircle(x - 12, y + 22, 6f, scatterPaint);
+
+                // Dessine le point principal de la courbe
+                canvas.drawCircle(x, y, 12f, dotPaint);
+
+                // Dessine le texte des jours sous le graphique
+                if (labels != null && i < labels.length) {
+                    canvas.drawText(labels[i], x, height - 10, textPaint);
+                }
+            }
+
+            // Dessine la courbe reliant les points
+            canvas.drawPath(path, linePaint);
+        }
     }
 }

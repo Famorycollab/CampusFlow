@@ -8,7 +8,6 @@ import com.example.campusflow.model.Ticket;
 import java.util.Locale;
 
 /**
- * ====================================================================================
  * COMPOSANT : TicketManager (Gestionnaire Central de la Logique Métier / Business Logic)
  * ARCHITECTURE : Service Métier Statique (Business Layer)
  * RÔLE :
@@ -18,7 +17,6 @@ import java.util.Locale;
  * 3. Déclenchement automatique des synthèses vocales (VoiceAnnouncer - TTS) lors de l'appel au guichet.
  * 4. Déclenchement automatique des notifications push locales (NotificationHelper) pour avertir l'étudiant.
  * 5. Estimation dynamique intelligente du temps d'attente basée sur les statistiques historiques.
- * ====================================================================================
  */
 public class TicketManager {
 

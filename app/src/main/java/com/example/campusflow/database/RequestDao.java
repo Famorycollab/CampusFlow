@@ -8,10 +8,8 @@ import com.example.campusflow.model.ProcedureRequest;
 import java.util.List;
 
 /**
- * ====================================================================================
  * DATA ACCESS OBJECT (DAO) : RequestDao
  * RÔLE : Requêtes SQL pour la gestion et le suivi des dossiers administratifs déposés.
- * ====================================================================================
  */
 @Dao
 public interface RequestDao {

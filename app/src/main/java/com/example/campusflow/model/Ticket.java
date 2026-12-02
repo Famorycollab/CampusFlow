@@ -4,7 +4,6 @@ import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 /**
- * ====================================================================================
  * ENTITÉ ROOM : Ticket (Table SQLite 'tickets')
  * RÔLE : Modèle de données pour les tickets virtuels de file d'attente.
  * CHAMP-CLÉ :
@@ -12,7 +11,6 @@ import androidx.room.PrimaryKey;
  * - status : WAITING (En attente), CALLED (Appelé), DONE (Traité), CANCELLED (Annulé)
  * - priority : 0 = Normal, 1 = Prioritaire (handicap, cas urgents)
  * - rating : Note d'évaluation du passage (1 à 5 étoiles)
- * ====================================================================================
  */
 @Entity(tableName = "tickets")
 public class Ticket {

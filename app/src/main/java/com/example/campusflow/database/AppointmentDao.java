@@ -8,10 +8,8 @@ import com.example.campusflow.model.Appointment;
 import java.util.List;
 
 /**
- * ====================================================================================
  * DATA ACCESS OBJECT (DAO) : AppointmentDao
  * RÔLE : Requêtes SQL pour la réservation et gestion des rendez-vous.
- * ====================================================================================
  */
 @Dao
 public interface AppointmentDao {
@@ -20,6 +18,10 @@ public interface AppointmentDao {
 
     @Update
     void update(Appointment a);
+
+    /** Récupère la totalité des rendez-vous confirmés d'un utilisateur */
+    @Query("SELECT * FROM appointments WHERE userId = :userId AND status = 'CONFIRMED' ORDER BY day DESC, slot ASC")
+    List<Appointment> getAllConfirmedForUser(int userId);
 
     /** Récupère les prochains rendez-vous confirmés d'un utilisateur */
     @Query("SELECT * FROM appointments WHERE userId = :userId AND status = 'CONFIRMED' AND day >= :today ORDER BY day, slot")

@@ -14,13 +14,11 @@ import com.example.campusflow.model.CampusService;
 import java.util.List;
 
 /**
- * ====================================================================================
  * ADAPTATEUR RECYCLERVIEW : AppointmentAdapter
  * RÔLE :
  * 1. Mappe la liste des rendez-vous (`Appointment`) vers l'affichage graphique `item_appointment.xml`.
  * 2. Utilise le Pattern ViewHolder (`VH`) pour recycler les vues et optimiser la mémoire RAM.
  * 3. Écoute l'action d'annulation pour supprimer un rendez-vous.
- * ====================================================================================
  */
 public class AppointmentAdapter extends RecyclerView.Adapter<AppointmentAdapter.VH> {
 

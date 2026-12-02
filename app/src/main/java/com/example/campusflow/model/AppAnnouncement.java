@@ -4,10 +4,8 @@ import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 /**
- * ====================================================================================
  * ENTITÉ ROOM : AppAnnouncement (Table SQLite 'announcements')
  * RÔLE : Modèle de données pour les annonces et communiqués officiels du campus ISGS.
- * ====================================================================================
  */
 @Entity(tableName = "announcements")
 public class AppAnnouncement {

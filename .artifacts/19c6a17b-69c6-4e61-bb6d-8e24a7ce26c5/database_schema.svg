@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="100%" height="100%">
+  <defs>
+    <style>
+      .table-header { fill: #0B5BE6; font-family: sans-serif; font-weight: bold; font-size: 14px; }
+      .table-bg { fill: #FFFFFF; stroke: #E2E8F0; stroke-width: 2px; rx: 10px; ry: 10px; filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.05)); }
+      .field-text { fill: #334155; font-family: sans-serif; font-size: 12px; }
+      .pk-text { fill: #D97706; font-family: sans-serif; font-weight: bold; font-size: 12px; }
+      .fk-text { fill: #4F46E5; font-family: sans-serif; font-weight: bold; font-size: 12px; }
+      .relation-line { stroke: #94A3B8; stroke-width: 2px; stroke-dasharray: 4; fill: none; }
+      .title { fill: #0F172A; font-family: sans-serif; font-weight: bold; font-size: 22px; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="700" fill="#F8FAFC"/>
+
+  <!-- Title -->
+  <text x="500" y="40" text-anchor="middle" class="title">CampusFlow — Schéma Relationnel de la Base de Données (Room / SQLite)</text>
+
+  <!-- Table 1: users -->
+  <g transform="translate(50, 80)">
+    <rect width="200" height="150" class="table-bg"/>
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 190 0 A 10 10 0 0 1 200 0 L 200 35 L 0 35 Z" fill="#0B5BE6"/>
+    <text x="100" y="22" text-anchor="middle" class="table-header">users (Utilisateurs)</text>
+    <text x="15" y="55" class="pk-text">🔑 id (PK)</text>
+    <text x="15" y="75" class="field-text">fullName</text>
+    <text x="15" y="95" class="field-text">email (UK)</text>
+    <text x="15" y="115" class="field-text">passwordHash</text>
+    <text x="15" y="135" class="field-text">role, serviceId, isBlocked</text>
+  </g>
+
+  <!-- Table 2: services -->
+  <g transform="translate(750, 80)">
+    <rect width="200" height="150" class="table-bg"/>
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 190 0 A 10 10 0 0 1 200 0 L 200 35 L 0 35 Z" fill="#059669"/>
+    <text x="100" y="22" text-anchor="middle" class="table-header">services (Guichets)</text>
+    <text x="15" y="55" class="pk-text">🔑 id (PK)</text>
+    <text x="15" y="75" class="field-text">name</text>
+    <text x="15" y="95" class="field-text">location</text>
+    <text x="15" y="115" class="field-text">isOpen</text>
+    <text x="15" y="135" class="field-text">minutesPerTicket, prefix</text>
+  </g>
+
+  <!-- Table 3: tickets -->
+  <g transform="translate(400, 80)">
+    <rect width="200" height="160" class="table-bg"/>
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 190 0 A 10 10 0 0 1 200 0 L 200 35 L 0 35 Z" fill="#D97706"/>
+    <text x="100" y="22" text-anchor="middle" class="table-header">tickets (File d'Attente)</text>
+    <text x="15" y="55" class="pk-text">🔑 id (PK)</text>
+    <text x="15" y="75" class="field-text">number (ex: A-025)</text>
+    <text x="15" y="95" class="fk-text">⚡ serviceId (FK)</text>
+    <text x="15" y="115" class="fk-text">⚡ userId (FK)</text>
+    <text x="15" y="135" class="field-text">status, priority, rating</text>
+    <text x="15" y="152" class="field-text">createdAt, doneAt</text>
+  </g>
+
+  <!-- Table 4: appointments -->
+  <g transform="translate(50, 320)">
+    <rect width="200" height="130" class="table-bg"/>
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 190 0 A 10 10 0 0 1 200 0 L 200 35 L 0 35 Z" fill="#4F46E5"/>
+    <text x="100" y="22" text-anchor="middle" class="table-header">appointments (RDV)</text>
+    <text x="15" y="55" class="pk-text">🔑 id (PK)</text>
+    <text x="15" y="75" class="fk-text">⚡ userId (FK)</text>
+    <text x="15" y="95" class="fk-text">⚡ serviceId (FK)</text>
+    <text x="15" y="115" class="field-text">day, slot, status</text>
+  </g>
+
+  <!-- Table 5: notifications -->
+  <g transform="translate(280, 320)">
+    <rect width="200" height="130" class="table-bg"/>
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 190 0 A 10 10 0 0 1 200 0 L 200 35 L 0 35 Z" fill="#7C3AED"/>
+    <text x="100" y="22" text-anchor="middle" class="table-header">notifications</text>
+    <text x="15" y="55" class="pk-text">🔑 id (PK)</text>
+    <text x="15" y="75" class="fk-text">⚡ userId (FK)</text>
+    <text x="15" y="95" class="field-text">title, message</text>
+    <text x="15" y="115" class="field-text">createdAt</text>
+  </g>
+
+  <!-- Table 6: requests -->
+  <g transform="translate(510, 320)">
+    <rect width="200" height="140" class="table-bg"/>
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 190 0 A 10 10 0 0 1 200 0 L 200 35 L 0 35 Z" fill="#0284C7"/>
+    <text x="100" y="22" text-anchor="middle" class="table-header">requests (Demandes)</text>
+    <text x="15" y="55" class="pk-text">🔑 id (PK)</text>
+    <text x="15" y="75" class="fk-text">⚡ userId (FK)</text>
+    <text x="15" y="95" class="fk-text">⚡ serviceId (FK)</text>
+    <text x="15" y="115" class="field-text">title, status, procedureKey</text>
+    <text x="15" y="132" class="field-text">createdAt</text>
+  </g>
+
+  <!-- Table 7: audit_logs -->
+  <g transform="translate(740, 320)">
+    <rect width="200" height="120" class="table-bg"/>
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 190 0 A 10 10 0 0 1 200 0 L 200 35 L 0 35 Z" fill="#64748B"/>
+    <text x="100" y="22" text-anchor="middle" class="table-header">audit_logs (Admin)</text>
+    <text x="15" y="55" class="pk-text">🔑 id (PK)</text>
+    <text x="15" y="75" class="field-text">actorName</text>
+    <text x="15" y="95" class="field-text">action, timestamp</text>
+  </g>
+
+  <!-- Table 8: announcements -->
+  <g transform="translate(380, 520)">
+    <rect width="240" height="120" class="table-bg"/>
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 230 0 A 10 10 0 0 1 240 0 L 240 35 L 0 35 Z" fill="#475569"/>
+    <text x="120" y="22" text-anchor="middle" class="table-header">announcements (Communiqués)</text>
+    <text x="15" y="55" class="pk-text">🔑 id (PK)</text>
+    <text x="15" y="75" class="field-text">title, content</text>
+    <text x="15" y="95" class="field-text">createdAt, isImportant</text>
+  </g>
+
+  <!-- Relations / Lines -->
+  <!-- users to tickets -->
+  <line x1="250" y1="130" x2="400" y2="130" class="relation-line"/>
+  <!-- services to tickets -->
+  <line x1="600" y1="130" x2="750" y2="130" class="relation-line"/>
+  <!-- users to appointments -->
+  <line x1="150" y1="230" x2="150" y2="320" class="relation-line"/>
+  <!-- services to appointments -->
+  <line x1="850" y1="230" x2="850" y2="280" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4" fill="none"/>
+  <!-- users to notifications -->
+  <line x1="200" y1="230" x2="350" y2="320" class="relation-line"/>
+  <!-- users to requests -->
+  <line x1="220" y1="230" x2="580" y2="320" class="relation-line"/>
+  <!-- services to requests -->
+  <line x1="800" y1="230" x2="650" y2="320" class="relation-line"/>
+</svg>

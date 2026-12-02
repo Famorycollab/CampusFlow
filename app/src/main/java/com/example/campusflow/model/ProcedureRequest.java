@@ -4,11 +4,9 @@ import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 /**
- * ====================================================================================
  * ENTITÉ ROOM : ProcedureRequest (Table SQLite 'requests')
  * RÔLE : Modèle de données pour les dossiers administratifs déposés en ligne par l'étudiant.
  * STATUTS : SUBMITTED (Déposé), IN_PROGRESS (En cours), VALIDATED (Validé), REJECTED (Rejeté).
- * ====================================================================================
  */
 @Entity(tableName = "requests")
 public class ProcedureRequest {

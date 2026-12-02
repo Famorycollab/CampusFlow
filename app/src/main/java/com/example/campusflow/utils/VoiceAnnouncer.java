@@ -5,12 +5,10 @@ import android.speech.tts.TextToSpeech;
 import java.util.Locale;
 
 /**
- * ====================================================================================
  * COMPOSANT : VoiceAnnouncer (Synthèse Vocale Text-To-Speech)
  * RÔLE :
  * Utilise l'API Android native Text-To-Speech (`TextToSpeech`) pour prononcer à voix haute
  * en français le numéro de ticket appelé par l'agent au guichet (ex: "Ticket A 25, guichet Scolarité").
- * ====================================================================================
  */
 public class VoiceAnnouncer {
     private static TextToSpeech tts;

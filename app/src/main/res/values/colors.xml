@@ -2,11 +2,11 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="blue_primary">#0B5BE6</color>
-    <color name="blue_dark">#0747B8</color>
-    <color name="blue_soft">#EFF6FF</color>
-    <color name="blue_gradient_start">#0B5BE6</color>
-    <color name="blue_gradient_end">#042E82</color>
+    <color name="blue_primary">#4F46E5</color>
+    <color name="blue_dark">#3730A3</color>
+    <color name="blue_soft">#EEF2FF</color>
+    <color name="blue_gradient_start">#6366F1</color>
+    <color name="blue_gradient_end">#2563EB</color>
     <color name="text_dark">#0F172A</color>
     <color name="text_muted">#64748B</color>
     <color name="red_alert">#EF4444</color>

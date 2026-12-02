@@ -4,10 +4,8 @@ import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 /**
- * ====================================================================================
  * ENTITÉ ROOM : AuditLog (Table SQLite 'audit_logs')
  * RÔLE : Modèle de données pour la traçabilité et le journal d'activité d'administration.
- * ====================================================================================
  */
 @Entity(tableName = "audit_logs")
 public class AuditLog {

@@ -18,12 +18,10 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * ====================================================================================
  * ADAPTATEUR RECYCLERVIEW : HistoryAdapter
  * RÔLE :
  * Affiche l'historique complet des tickets passés de l'étudiant (`item_history.xml`)
  * avec date, heure, nom du guichet et badge de statut coloré.
- * ====================================================================================
  */
 public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.VH> {
     private final Context context;

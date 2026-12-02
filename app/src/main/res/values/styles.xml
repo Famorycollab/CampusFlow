@@ -4,15 +4,15 @@
 
     <style name="Shape.CampusFlow.Small" parent="ShapeAppearance.Material3.SmallComponent">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">14dp</item>
+        <item name="cornerSize">16dp</item>
     </style>
     <style name="Shape.CampusFlow.Medium" parent="ShapeAppearance.Material3.MediumComponent">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">20dp</item>
+        <item name="cornerSize">26dp</item>
     </style>
 
     <style name="Widget.CampusFlow.Button" parent="Widget.Material3.Button">
-        <item name="cornerRadius">24dp</item>
+        <item name="cornerRadius">26dp</item>
         <item name="backgroundTint">@color/blue_primary</item>
         <item name="android:minHeight">56dp</item>
         <item name="android:textSize">16sp</item>
@@ -25,7 +25,7 @@
         <item name="backgroundTint">@color/blue_soft</item>
         <item name="android:textColor">@color/blue_primary</item>
         <item name="iconTint">@color/blue_primary</item>
-        <item name="cornerRadius">24dp</item>
+        <item name="cornerRadius">26dp</item>
         <item name="android:minHeight">56dp</item>
         <item name="android:textSize">16sp</item>
         <item name="android:textStyle">bold</item>
@@ -37,7 +37,7 @@
         <item name="strokeColor">@color/blue_primary</item>
         <item name="android:textColor">@color/blue_primary</item>
         <item name="iconTint">@color/blue_primary</item>
-        <item name="cornerRadius">24dp</item>
+        <item name="cornerRadius">26dp</item>
         <item name="android:minHeight">56dp</item>
         <item name="android:textSize">16sp</item>
         <item name="android:textStyle">bold</item>
@@ -46,7 +46,7 @@
     </style>
 
     <style name="Widget.CampusFlow.Button.Danger" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="cornerRadius">24dp</item>
+        <item name="cornerRadius">26dp</item>
         <item name="strokeColor">@color/red_alert</item>
         <item name="iconTint">@color/red_alert</item>
         <item name="android:textColor">@color/red_alert</item>
@@ -71,10 +71,10 @@
 
     <style name="Widget.CampusFlow.Input" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="boxBackgroundColor">@color/white</item>
-        <item name="boxCornerRadiusTopStart">18dp</item>
-        <item name="boxCornerRadiusTopEnd">18dp</item>
-        <item name="boxCornerRadiusBottomStart">18dp</item>
-        <item name="boxCornerRadiusBottomEnd">18dp</item>
+        <item name="boxCornerRadiusTopStart">20dp</item>
+        <item name="boxCornerRadiusTopEnd">20dp</item>
+        <item name="boxCornerRadiusBottomStart">20dp</item>
+        <item name="boxCornerRadiusBottomEnd">20dp</item>
         <item name="boxStrokeColor">@color/cf_box_stroke</item>
         <item name="hintTextColor">@color/blue_primary</item>
         <item name="startIconTint">@color/text_muted</item>
@@ -84,19 +84,21 @@
 
     <style name="Widget.CampusFlow.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
         <item name="boxBackgroundColor">@color/white</item>
-        <item name="boxCornerRadiusTopStart">18dp</item>
-        <item name="boxCornerRadiusTopEnd">18dp</item>
-        <item name="boxCornerRadiusBottomStart">18dp</item>
-        <item name="boxCornerRadiusBottomEnd">18dp</item>
+        <item name="boxCornerRadiusTopStart">20dp</item>
+        <item name="boxCornerRadiusTopEnd">20dp</item>
+        <item name="boxCornerRadiusBottomStart">20dp</item>
+        <item name="boxCornerRadiusBottomEnd">20dp</item>
         <item name="boxStrokeColor">@color/cf_box_stroke</item>
         <item name="hintTextColor">@color/blue_primary</item>
         <item name="startIconTint">@color/text_muted</item>
     </style>
 
-    <style name="Widget.CampusFlow.Card" parent="Widget.Material3.CardView.Outlined">
+    <style name="Widget.CampusFlow.Card" parent="Widget.Material3.CardView.Elevated">
         <item name="strokeColor">@color/stroke_soft</item>
+        <item name="strokeWidth">1.5dp</item>
         <item name="cardBackgroundColor">@color/white</item>
-        <item name="cardCornerRadius">20dp</item>
+        <item name="cardCornerRadius">26dp</item>
+        <item name="cardElevation">4dp</item>
     </style>
 
     <style name="CampusFlow.Title" parent="android:Widget">

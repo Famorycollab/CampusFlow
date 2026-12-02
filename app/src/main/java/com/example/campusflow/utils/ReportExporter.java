@@ -10,12 +10,10 @@ import java.io.FileWriter;
 import java.util.Locale;
 
 /**
- * ====================================================================================
  * COMPOSANT : ReportExporter (Générateur de Rapports CSV & PDF Admin)
  * RÔLE :
  * 1. Génère un rapport d'activité mensuel au format CSV/TEXT avec KPI analytiques.
  * 2. Permet au super-administrateur d'exporter et partager le rapport par Email/WhatsApp.
- * ====================================================================================
  */
 public class ReportExporter {
 

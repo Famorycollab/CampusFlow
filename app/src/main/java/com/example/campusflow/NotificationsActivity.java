@@ -12,12 +12,10 @@ import com.example.campusflow.utils.SessionManager;
 import java.util.List;
 
 /**
- * ====================================================================================
  * COMPOSANT : NotificationsActivity (Centre des Notifications)
  * RÔLE :
  * Affiche la liste chronologique des alertes de guichet et annonces du campus
  * enregistrées dans la table `AppNotification`.
- * ====================================================================================
  */
 public class NotificationsActivity extends AppCompatActivity {
     @Override

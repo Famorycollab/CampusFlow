@@ -9,10 +9,8 @@ import com.example.campusflow.model.CampusService;
 import java.util.List;
 
 /**
- * ====================================================================================
  * DATA ACCESS OBJECT (DAO) : ServiceDao
  * RÔLE : Requêtes SQL pour la gestion des guichets/services universitaires.
- * ====================================================================================
  */
 @Dao
 public interface ServiceDao {

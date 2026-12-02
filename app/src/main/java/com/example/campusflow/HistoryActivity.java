@@ -15,12 +15,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * ====================================================================================
  * COMPOSANT : HistoryActivity (Historique Complet des Tickets)
  * RÔLE :
  * 1. Récupère l'historique complet des tickets créés par l'étudiant depuis Room.
  * 2. Permet le filtrage par groupe de boutons basculables (Tous, Traités, Annulés/Absents).
- * ====================================================================================
  */
 public class HistoryActivity extends AppCompatActivity {
     private List<Ticket> all;

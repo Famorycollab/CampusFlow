@@ -12,7 +12,6 @@ import com.example.campusflow.utils.Navigator;
 import com.example.campusflow.utils.SessionManager;
 
 /**
- * ====================================================================================
  * COMPOSANT : SplashActivity (Écran d'Accueil / Lancement de l'Application)
  * ARCHITECTURE : Android SDK Activity / Single Activity Entry Point
  * RÔLE :
@@ -20,7 +19,6 @@ import com.example.campusflow.utils.SessionManager;
  * 2. Vérifie si l'utilisateur possède déjà une session active (SessionManager).
  * 3. Si connecté : redirige automatiquement vers l'écran principal adapté au rôle (Étudiant, Agent, Admin).
  * 4. Sinon : affiche l'écran de garde plein écran avec animations d'entrée fluides.
- * ====================================================================================
  */
 public class SplashActivity extends AppCompatActivity {
 
@@ -41,11 +39,13 @@ public class SplashActivity extends AppCompatActivity {
         // --- ÉTAPE 2 : Association du fichier de Layout XML ---
         setContentView(R.layout.activity_splash);
 
-        // --- ÉTAPE 3 : Initialisation et Amorçage de la Base de Données (Seeding) ---
+        // --- ÉTAPE 3 : Initialisation et Amorçage de la Base de Données (Seeding Automatique d'Avance) ---
         // Remplit la base Room avec les guichets et comptes par défaut si elle est vide
         DataSeeder.seedIfEmpty(this);
         // Remplit la file d'attente avec des tickets de démonstration pour les tests
         DataSeeder.seedDemoTickets(this);
+        // Génère automatiquement l'historique complet de 120 tickets d'avance
+        DataSeeder.generateHistory(this);
 
         // --- ÉTAPE 4 : Contrôle de la Session Utilisateur (Auto-Login) ---
         SessionManager session = new SessionManager(this);

@@ -26,14 +26,12 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * ====================================================================================
  * COMPOSANT : ServicesFragment (Onglet Liste des Services & Guichets)
  * RÔLE :
  * 1. Affiche la liste des services universitaires de l'ISGS dans un RecyclerView.
  * 2. Filtre les services en temps réel à la saisie de texte via TextWatcher.
  * 3. Permet le filtrage par puces d'états (ChipGroup : Tous, Ouverts, Attente courte).
  * 4. Déclenche la prise de ticket (TakeTicketActivity) lors de la sélection d'un service.
- * ====================================================================================
  */
 public class ServicesFragment extends Fragment {
 

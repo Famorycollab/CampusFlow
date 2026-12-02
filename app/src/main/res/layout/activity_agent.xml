@@ -7,147 +7,190 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <LinearLayout
+    <!-- Top Blue Wave Banner Header (Screen 5 of Master Photo) -->
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/blue_primary"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="20dp"
-        android:paddingTop="16dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="20dp">
+        android:layout_height="190dp"
+        android:background="@drawable/bg_header_gradient">
+
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="20dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="20dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Espace Agent"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Espace Agent"
-                android:textColor="#FFFFFF"
-                android:textSize="22sp"
+                android:background="@drawable/bg_badge"
+                android:backgroundTint="#DCFCE7"
+                android:paddingStart="12dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="5dp"
+                android:text="🟢 En ligne"
+                android:textColor="#15803D"
+                android:textSize="12sp"
                 android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Agent Headset Avatar Center -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/bg_circle"
+                android:backgroundTint="#EFF6FF"
+                android:gravity="center"
+                android:text="🎧"
+                android:textSize="32sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Bonjour Agent !"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
             <TextView
                 android:id="@+id/txtAgentService"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:text="Gérez les tickets en cours"
                 android:textColor="#D9E4FF"
-                android:textSize="14sp" />
+                android:textSize="12sp" />
         </LinearLayout>
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_badge"
-            android:backgroundTint="#DCFCE7"
-            android:paddingStart="12dp"
-            android:paddingTop="6dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="6dp"
-            android:text="🟢 En ligne"
-            android:textColor="#166534"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-    </LinearLayout>
+    </FrameLayout>
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:clipToPadding="false"
+        android:padding="16dp"
         android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingBottom="24dp">
+            android:layout_marginTop="-24dp"
+            android:orientation="vertical">
 
-            <!-- Card Ticket en cours -->
+            <!-- Next Ticket Call Card (Prochain ticket) -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="12dp"
-                android:layout_marginEnd="16dp"
                 app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="20dp"
+                app:cardCornerRadius="22dp"
                 app:cardElevation="3dp"
                 app:strokeColor="@color/stroke_soft"
                 app:strokeWidth="1dp">
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
                     android:orientation="vertical"
                     android:padding="20dp">
 
-                    <TextView
-                        android:id="@+id/txtCurrentLabel"
-                        android:layout_width="match_parent"
+                    <LinearLayout
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Ticket en cours"
-                        android:textColor="@color/text_muted"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:background="@drawable/bg_circle"
+                            android:backgroundTint="#EFF6FF"
+                            android:gravity="center"
+                            android:text="📢"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/txtCurrentLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="Prochain ticket"
+                            android:textColor="@color/text_muted"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
                     <TextView
                         android:id="@+id/txtCurrent"
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="A-024"
+                        android:layout_marginTop="6dp"
+                        android:text="A-026"
                         android:textColor="@color/blue_primary"
-                        android:textSize="44sp"
+                        android:textSize="36sp"
                         android:textStyle="bold" />
-                    <TextView
-                        android:id="@+id/txtCurrentService"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Service : Scolarité"
-                        android:textColor="@color/text_muted"
-                        android:textSize="13sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnCall"
                         style="@style/Widget.CampusFlow.Button"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:text="Appeler le prochain"
-                        app:cornerRadius="28dp" />
+                        android:layout_height="52dp"
+                        android:layout_marginTop="14dp"
+                        android:text="Appeler le prochain →"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="26dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- 2 Stat Tiles -->
+            <!-- 2 KPI Tile Cards (En attente & Traités aujourd'hui) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
                 android:layout_marginTop="12dp"
-                android:layout_marginEnd="16dp"
                 android:orientation="horizontal">
 
                 <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.CampusFlow.Card"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:strokeColor="@color/stroke_soft"
-                    app:strokeWidth="1dp">
+                    android:layout_weight="1">
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:gravity="center"
                         android:orientation="vertical"
                         android:padding="16dp">
+
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="En attente"
+                            android:text="👥 En attente"
                             android:textColor="@color/text_muted"
                             android:textSize="13sp" />
+
                         <TextView
                             android:id="@+id/txtWaitingNum"
                             android:layout_width="wrap_content"
@@ -155,32 +198,32 @@
                             android:layout_marginTop="4dp"
                             android:text="7"
                             android:textColor="@color/text_dark"
-                            android:textSize="22sp"
+                            android:textSize="26sp"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.CampusFlow.Card"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:strokeColor="@color/stroke_soft"
-                    app:strokeWidth="1dp">
+                    android:layout_weight="1">
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:gravity="center"
                         android:orientation="vertical"
                         android:padding="16dp">
+
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Traités aujourd'hui"
+                            android:text="✅ Traités aujourd'hui"
                             android:textColor="@color/text_muted"
                             android:textSize="13sp" />
+
                         <TextView
                             android:id="@+id/txtDoneNum"
                             android:layout_width="wrap_content"
@@ -188,62 +231,56 @@
                             android:layout_marginTop="4dp"
                             android:text="28"
                             android:textColor="@color/green_ok"
-                            android:textSize="22sp"
+                            android:textSize="26sp"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
 
-            <!-- File d'attente Header -->
+            <!-- Bar Chart Section: Affluence aujourd'hui -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
                 android:layout_marginTop="20dp"
-                android:layout_marginEnd="16dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
+
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="File d’attente"
-                    android:textColor="@color/text_dark"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-                <Space
                     android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1" />
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Affluence aujourd'hui"
+                    android:textColor="@color/text_dark"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
                 <TextView
                     android:id="@+id/btnRequests"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Voir tout"
+                    android:text="Voir plus →"
                     android:textColor="@color/blue_primary"
-                    android:textSize="14sp"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Queue List Card -->
+            <!-- Bar Chart Container -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.CampusFlow.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="16dp"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="18dp"
-                app:cardElevation="0dp"
-                app:strokeColor="@color/stroke_soft"
-                app:strokeWidth="1dp">
+                android:layout_marginTop="8dp">
+
                 <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="220dp">
+                    android:layout_height="180dp">
+
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/recyclerQueue"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:padding="8dp" />
+
                     <LinearLayout
                         android:id="@+id/layoutEmptyQueue"
                         android:layout_width="match_parent"
@@ -251,49 +288,44 @@
                         android:gravity="center"
                         android:orientation="vertical"
                         android:visibility="gone">
-                        <ImageView
-                            android:layout_width="56dp"
-                            android:layout_height="56dp"
-                            android:background="@drawable/bg_icon_tile"
-                            android:contentDescription="File vide"
-                            android:padding="14dp"
-                            android:src="@drawable/ic_check"
-                            app:tint="@color/blue_primary" />
+
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="12dp"
                             android:text="Aucun étudiant en attente"
                             android:textColor="@color/text_muted" />
                     </LinearLayout>
                 </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Verify Docs Button -->
+            <!-- Extra Buttons -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnVerifyDocs"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="@style/Widget.CampusFlow.Button.Tonal"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginStart="16dp"
+                android:layout_height="52dp"
                 android:layout_marginTop="16dp"
-                android:layout_marginEnd="16dp"
                 android:text="📂 Vérifier et valider les dossiers"
-                android:textColor="@color/blue_primary"
-                app:cornerRadius="24dp"
-                app:strokeColor="@color/blue_primary" />
+                app:cornerRadius="26dp" />
 
-            <!-- Logout Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOpenCampusBot"
+                style="@style/Widget.CampusFlow.Button.Tonal"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:text="🤖 CampusBot Assistant"
+                app:cornerRadius="26dp" />
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLogout"
                 style="@style/Widget.CampusFlow.Button.Danger"
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="12dp"
-                android:layout_marginEnd="16dp"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="24dp"
                 android:text="Se déconnecter"
-                app:cornerRadius="28dp" />
+                app:cornerRadius="26dp" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

@@ -20,11 +20,17 @@ import com.example.campusflow.database.AppDatabase;
 import com.example.campusflow.database.AppointmentDao;
 import com.example.campusflow.model.Appointment;
 import com.example.campusflow.utils.Constants;
-import com.example.campusflow.utils.DateHelper;
 import com.example.campusflow.utils.SessionManager;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * COMPOSANT : AppointmentsFragment (Onglet Liste des Rendez-vous Étudiant)
+ * RÔLE :
+ * 1. Affiche la liste complète des rendez-vous confirmés de l'étudiant.
+ * 2. Permet l'annulation de rendez-vous par glissement (Swipe to Dismiss) ou clic.
+ * 3. Donne accès à l'écran de réservation `BookAppointmentActivity`.
+ */
 public class AppointmentsFragment extends Fragment {
     private RecyclerView rv;
     private View txtEmpty;
@@ -45,6 +51,7 @@ public class AppointmentsFragment extends Fragment {
         v.findViewById(R.id.btnBook).setOnClickListener(x ->
                 startActivity(new Intent(requireContext(), BookAppointmentActivity.class)));
 
+        // Swipe pour annuler un rendez-vous
         new ItemTouchHelper(new ItemTouchHelper.SimpleCallback(0,
                 ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT) {
             @Override
@@ -86,7 +93,7 @@ public class AppointmentsFragment extends Fragment {
         int userId = new SessionManager(requireContext()).getUserId();
         data.clear();
         data.addAll(AppDatabase.getInstance(requireContext())
-                .appointmentDao().getUpcoming(userId, DateHelper.todayIso()));
+                .appointmentDao().getAllConfirmedForUser(userId));
         adapter.notifyDataSetChanged();
         txtEmpty.setVisibility(data.isEmpty() ? View.VISIBLE : View.GONE);
         rv.scheduleLayoutAnimation();

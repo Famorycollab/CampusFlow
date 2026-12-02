@@ -16,13 +16,11 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * ====================================================================================
  * COMPOSANT : BiDashboardActivity (Tableau de Bord Business Intelligence / BI)
  * RÔLE :
  * 1. Présente les indicateurs de niveau de service (SLA), temps de traitement et absentéisme.
  * 2. Propose un simulateur d'optimisation managériale BI (Recommandation d'allocation d'agents).
  * 3. Exporte les données décisionnelles au format CSV.
- * ====================================================================================
  */
 public class BiDashboardActivity extends AppCompatActivity {
     private AppDatabase db;

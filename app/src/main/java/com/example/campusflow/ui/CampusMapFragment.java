@@ -11,13 +11,11 @@ import com.example.campusflow.R;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 /**
- * ====================================================================================
  * COMPOSANT : CampusMapFragment (Plan Interactif du Campus ISGS)
  * RÔLE :
  * 1. Affiche la carte 3D/isométrique du campus ISGS Sousse.
  * 2. Permet de cliquer sur les épingles (Bibliothèque, Scolarité, Administration, etc.)
  *    pour afficher instantanément les détails et l'itinéraire GPS dans la carte du bas.
- * ====================================================================================
  */
 public class CampusMapFragment extends Fragment {
 

@@ -7,10 +7,8 @@ import com.example.campusflow.model.AppNotification;
 import java.util.List;
 
 /**
- * ====================================================================================
  * DATA ACCESS OBJECT (DAO) : NotificationDao
  * RÔLE : Requêtes SQL pour le stockage et l'affichage des notifications.
- * ====================================================================================
  */
 @Dao
 public interface NotificationDao {

@@ -11,7 +11,7 @@ android {
     defaultConfig {
         applicationId = "com.example.campusflow"
         minSdk = 24
-        targetSdk = 37
+        targetSdk = 34
         versionCode = 1
         versionName = "1.0"
 
@@ -40,6 +40,7 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
     implementation("androidx.room:room-runtime:2.6.1")
+    implementation("androidx.room:room-common:2.6.1")
     annotationProcessor("androidx.room:room-compiler:2.6.1")
     implementation("com.journeyapps:zxing-android-embedded:4.3.0")
 }

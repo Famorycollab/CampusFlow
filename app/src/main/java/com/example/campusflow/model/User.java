@@ -5,10 +5,8 @@ import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
 /**
- * ====================================================================================
  * ENTITÉ ROOM : User (Table SQLite 'users')
  * RÔLE : Modèle de données pour les utilisateurs (Étudiant, Agent, Admin)
- * ====================================================================================
  */
 @Entity(tableName = "users", indices = {@Index(value = {"email"}, unique = true)})
 public class User {
